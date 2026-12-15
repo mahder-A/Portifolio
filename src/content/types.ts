@@ -1,0 +1,77 @@
+export type Stat = { v?: string; l?: string; value?: string; label?: string };
+export type Step = [string, string];
+export type FlowNode = { id: string; col: number; row: number; label: string; sub?: string; tone?: string; tab?: string };
+export type Diagram = {
+  type: "flow" | "compare";
+  caption: string;
+  columns?: string[];
+  nodes?: FlowNode[];
+  edges?: [string, string][];
+  before?: { title: string; items: string[] };
+  after?: { title: string; items: string[] };
+};
+export type Tab = {
+  id: string;
+  label: string;
+  lede: string;
+  tools?: string[];
+  stats: Stat[];
+  diagram?: Diagram;
+  steps?: Step[];
+  demo?: "matching" | "tiers" | "agent";
+  fixes?: [string, string][];
+  points?: string[];
+};
+export type Project = {
+  slug: string;
+  kind: "built" | "managed";
+  accent: string;
+  title: string;
+  subtitle: string;
+  hook?: string;
+  metric?: { v: string; l: string };
+  client: string;
+  period: string;
+  sector?: string;
+  stack: string[];
+  lead?: string;
+  results: Stat[];
+  sysmap?: Diagram;
+  tabs?: Tab[];
+  diagram?: Diagram;
+  steps?: Step[];
+  summary?: string;
+  overview?: string;
+  problem?: string;
+  context?: string[];
+  role?: string;
+  challenges?: { title: string; text: string }[];
+  solution?: string[];
+  implementation?: { step: string; text: string }[];
+  reflection?: string;
+  [key: string]: unknown;
+};
+export type SpiralItem = { short: string; title: string; kind: string; note: string; link?: string };
+export type Site = {
+  person: { name: string; shortName: string; initials: string; role: string; location: string; email: string; phone: string; whatsapp: string; photo: string; linkedin: string; linkedinLabel: string; status: string };
+  hero: {
+    eyebrow: string;
+    headline: string;
+    lede: string[];
+    facts: { value: string; label: string }[];
+    spiral: {
+      center: { title: string; sub: string; heading: string; note: string };
+      prompt: string;
+      kinds: Record<string, { label: string; cls: string }>;
+      items: SpiralItem[];
+    };
+  };
+  about: { heading: string; paragraphs: string[]; details: { label: string; value: string }[] };
+  roleKinds: Record<string, { label: string; short: string }>;
+  projects: Project[];
+  expertise: { title: string; text: string; tags?: string[] }[];
+  stack: { group: string; items: string[] }[];
+  experience: { role: string; org: string; place: string; period: string; story: string; links: string[] }[];
+  approach: { n: string; title: string; text: string }[];
+  services: { title: string; text: string; fit: string }[];
+};
